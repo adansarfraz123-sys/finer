@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finer – Size Finder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#1d4f9c;--ink2:#14386f;--tan:#d4b583;--line:#dfe6f1;--mute:#6b7a92;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#fff;color:#14253f;font-family:"Fredoka","Trebuchet MS",Arial,sans-serif}
+main{max-width:460px;margin:0 auto;padding:22px 18px 48px}
+.head{text-align:center}
+.label{display:inline-block;position:relative;padding:8px 30px 4px;border-radius:8px;background:linear-gradient(135deg,#e2c898,#c9a672);box-shadow:0 2px 0 #b38d55,0 10px 20px rgba(120,84,30,.22)}
+.label::before{content:"";position:absolute;inset:5px;border:1.6px dashed #f6e9cc;border-radius:5px;pointer-events:none}
+.label svg{width:150px;height:auto;display:block}
+h1{font-size:22px;font-weight:600;margin:14px 0 2px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs button{font:inherit;font-weight:600;font-size:16px;padding:11px;border:2px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs small{font-size:11px;font-weight:400;margin-left:6px}
+#fig{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-top:12px;border-radius:26px;background:radial-gradient(circle at 50% 58%,#e9f1fc 0,#f6f9fe 45%,#fff 75%)}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:6px 0 0}
+.ctl{margin:14px 0}.row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.fits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fits button{font:inherit;font-size:14px;padding:10px 4px;border:2px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;cursor:pointer}
+.fits button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.res{position:relative;margin-top:22px;padding:16px 18px 20px;text-align:center;border-radius:12px;background:linear-gradient(135deg,#f5e8cc,#ebd4a6);box-shadow:0 8px 18px rgba(120,84,30,.18)}
+.res::before{content:"";position:absolute;inset:6px;border:1.6px dashed #b8935c;border-radius:8px;pointer-events:none}
+.res svg{width:120px;height:auto}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}.chips span{background:rgba(255,255,255,.55);border:1.5px solid #c9a672;border-radius:999px;padding:4px 10px;font-size:12px;color:#5b4320}.msg{margin:2px 6px 14px;font-size:15px;line-height:1.4}
+.gauge{height:8px;border-radius:8px;background:linear-gradient(90deg,#d95f6e,#8fc1ff 45%,#1d4f9c 55%,#8fc1ff 70%,#e3c789);position:relative;margin:0 6px}
+.gauge i{position:absolute;top:-5px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-50%)}
+.gl{display:flex;justify-content:space-between;font-size:12px;color:#7a5b2e;margin:8px 6px 0}
+details{margin-top:24px;border-top:2px dashed var(--line);padding-top:14px}
+summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--ink2)}
+.mg{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.mg input{width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;color:#14253f}
+.note{font-size:12px;color:var(--mute);margin-top:10px;line-height:1.45}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="acid" x="-5%" y="-5%" width="110%" height="110%">
+<feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="7" result="n"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 .62  0 0 0 0 .78  0 0 0 0 .96  3.4 0 0 0 -1.6" result="sp"/>
+<feComposite in="sp" in2="SourceGraphic" operator="in" result="spin"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="spin"/></feMerge>
+</filter></defs></svg>
+
+<main>
+<div class="head">
+<div class="label"><svg viewBox="0 0 150 56" role="img" aria-label="finer"><text x="75" y="43" text-anchor="middle" font-family="Fredoka,'Arial Rounded MT Bold','Arial Black',sans-serif" font-weight="700" font-size="52" letter-spacing="-2" fill="#1d4f9c" filter="url(#acid)">finer</text></svg></div>
+<h1>Waffle Thermal Henley</h1>
+<p class="sub">Burgundy. Drag the shirt, find your size.</p>
+</div>
+
+<div class="tabs"><button id="tM" aria-pressed="true">Medium</button><button id="tL" aria-pressed="false">Large</button></div>
+
+<svg id="fig" viewBox="0 0 300 380" role="img" aria-label="Character wearing the burgundy Finer henley; drag to see how each size fits">
+<defs>
+<pattern id="waf" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#7b1727"/><path d="M0 0H6M0 3H6" stroke="#5f0f1c" stroke-width="1.1"/><path d="M0 0V6M3 0V6" stroke="#8e2536" stroke-width="1"/></pattern>
+</defs>
+<ellipse cx="150" cy="356" rx="78" ry="8" fill="#dbe5f3"/>
+<g id="char"><!-- legs: acid wash denim -->
+<path id="lg" d="M131,240 L129,338 M169,240 L171,338" stroke="#4a74b8" stroke-width="34" stroke-linecap="butt" fill="none"/>
+<path d="M131,240 L129,338 M169,240 L171,338" stroke="#8fb2e3" stroke-width="10" stroke-linecap="round" fill="none" opacity=".35"/>
+<ellipse cx="127" cy="344" rx="17" ry="8" fill="#fff" stroke="#c6d3e6" stroke-width="2"/>
+<ellipse cx="173" cy="344" rx="17" ry="8" fill="#fff" stroke="#c6d3e6" stroke-width="2"/>
+<circle id="hl" r="9" cy="262" fill="#f1c9a5"/><circle id="hr" r="9" cy="262" fill="#f1c9a5"/>
+<path id="slL" fill="url(#waf)" stroke="#4f0b17" stroke-width="1.2" stroke-linejoin="round"/>
+<path id="slR" fill="url(#waf)" stroke="#4f0b17" stroke-width="1.2" stroke-linejoin="round"/>
+<path id="cL" stroke="#4f0b17" stroke-width="6" opacity=".5"/><path id="cR" stroke="#4f0b17" stroke-width="6" opacity=".5"/>
+<!-- neck + head -->
+<path d="M130,92 L170,92 L170,108 Q150,130 130,108Z" fill="#f1c9a5"/>
+<ellipse id="head" cx="150" cy="62" rx="25" ry="25" fill="#f1c9a5"/>
+<path d="M124,60 Q122,32 150,32 Q178,32 176,60 Q166,45 150,46 Q134,45 124,60Z" fill="#26304a"/>
+<circle cx="142" cy="62" r="2.7" fill="#26304a"/><circle cx="158" cy="62" r="2.7" fill="#26304a"/>
+<path id="bL" stroke="#26304a" stroke-width="2" stroke-linecap="round" fill="none"/><path id="bR" stroke="#26304a" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path id="mouth" stroke="#26304a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle id="blL" cx="135" cy="70" r="4.5" fill="#ff9aa8" opacity="0"/><circle id="blR" cx="165" cy="70" r="4.5" fill="#ff9aa8" opacity="0"/>
+<path id="sweat" d="M176,50 q-6,9 0,12 q6,-3 0,-12z" fill="#8fc1ff" stroke="#1d4f9c" stroke-width="1" opacity="0"/>
+<!-- shirt -->
+<path id="torso" fill="url(#waf)" stroke="#4f0b17" stroke-width="1.2" stroke-linejoin="round"/>
+<path id="hemb" fill="#4f0b17" opacity=".55"/>
+<path d="M128,108 Q150,133 172,108" stroke="#5a0e1b" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M128,108 Q150,133 172,108" stroke="#a23446" stroke-width="1.2" fill="none" transform="translate(0,-3)" opacity=".7"/>
+<rect x="142" y="121" width="16" height="52" rx="2" fill="#6d1121" stroke="#4f0b17" stroke-width="1"/>
+<g fill="#17141a"><circle cx="150" cy="133" r="3.6"/><circle cx="150" cy="148" r="3.6"/><circle cx="150" cy="163" r="3.6"/></g>
+<g fill="#6a6870"><circle cx="149" cy="132" r="1"/><circle cx="149" cy="147" r="1"/><circle cx="149" cy="162" r="1"/></g>
+<g id="tension" stroke="#f0a9b5" stroke-width="1.4" stroke-linecap="round" fill="none"></g>
+<g id="folds" stroke="#3d0710" stroke-width="1.6" stroke-linecap="round" fill="none"></g>
+<path id="ghost" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>
+</g>
+<g id="ruler" stroke="#9db4d6" stroke-width="2" stroke-linecap="round"><path id="rl" fill="none"/><text id="rt" x="38" font-size="12" font-weight="600" fill="#6b7a92" stroke="none"></text></g>
+<!-- extras -->
+<g fill="#e0b04a" id="spark"><text x="76" y="150" font-size="18">✦</text><text x="214" y="128" font-size="13">✦</text><text x="88" y="96" font-size="11">✦</text></g>
+<g id="bub"><rect x="182" y="12" width="112" height="32" rx="14" fill="#fff" stroke="#1d4f9c" stroke-width="2"/><path d="M194,40 L178,52 L204,43Z" fill="#fff" stroke="#1d4f9c" stroke-width="2" stroke-linejoin="round"/><rect x="192" y="38" width="12" height="4" fill="#fff"/><text id="bt" x="238" y="33" font-size="11.5" font-weight="600" text-anchor="middle" fill="#14386f"></text></g>
+<g id="hL" style="cursor:ew-resize;touch-action:none"><circle r="30" fill="#fff" fill-opacity="0"/><circle r="15" fill="#fff" stroke="#1d4f9c" stroke-width="2.5"/><text y="5" font-size="15" font-weight="700" text-anchor="middle" fill="#1d4f9c">‹›</text></g>
+<g id="hR" style="cursor:ew-resize;touch-action:none"><circle r="30" fill="#fff" fill-opacity="0"/><circle r="15" fill="#fff" stroke="#1d4f9c" stroke-width="2.5"/><text y="5" font-size="15" font-weight="700" text-anchor="middle" fill="#1d4f9c">‹›</text></g>
+</svg>
+<p class="hint">Drag the round handles or use the sliders. The dotted line is your body.</p>
+
+<div class="ctl"><div class="row"><span>Height</span><b id="hv"></b></div><input id="h" type="range" min="59" max="79" value="68" aria-label="Height"></div>
+<div class="ctl"><div class="row"><span>Weight</span><b id="wv"></b></div><input id="w" type="range" min="45" max="120" value="72" aria-label="Weight"></div>
+<div class="ctl"><div class="row"><span>How should it fit?</span></div>
+<div class="fits" id="fits"><button data-e="6" aria-pressed="false">Slim</button><button data-e="11" aria-pressed="true">Regular</button><button data-e="18" aria-pressed="false">Loose</button></div></div>
+
+<section class="res" aria-live="polite">
+<svg viewBox="0 0 120 90" role="img" aria-label="Recommended size"><text id="rec" x="60" y="74" text-anchor="middle" font-family="Fredoka,'Arial Rounded MT Bold','Arial Black',sans-serif" font-weight="700" font-size="86" fill="#1d4f9c" filter="url(#acid)">M</text></svg>
+<div class="chips" id="chips"></div><div class="msg" id="msg"></div>
+<div class="gauge"><i id="dot"></i></div>
+<div class="gl"><span>Tight</span><span>Perfect</span><span>Loose</span></div>
+</section>
+
+<details open>
+<summary>Enter measurements (owner)</summary>
+<div class="mg">
+<span></span><b>Chest</b><b>Length</b>
+<b>M</b><input id="mf" type="number" step="0.5" inputmode="decimal" aria-label="M chest"><input id="ml" type="number" step="0.5" inputmode="decimal" aria-label="M length">
+<b>L</b><input id="lf" type="number" step="0.5" inputmode="decimal" aria-label="L chest"><input id="ll" type="number" step="0.5" inputmode="decimal" aria-label="L length">
+</div>
+<p class="note">Lay the shirt flat and measure in cm. Chest = armpit to armpit, straight across. Length = top of the shoulder to the hem. The numbers shown are placeholders until you enter real ones. They are saved only in this browser.</p>
+</details>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+var S={M:{f:54,l:70},L:{f:57,l:72}};
+try{var s=localStorage.getItem('finer_sizes_v2');if(s){var o=JSON.parse(s);if(o&&o.M&&o.L)S=o}}catch(e){}
+var CX=150,K=.9,ease=11,sel='M',best='M';
+var cur={bw:86,sw:95,hem:258,t:0,lo:0,sc:.92},tgt={bw:86,sw:95,hem:258,t:0,lo:0,sc:.92};
+function est(h,w){return 26+.5*w+.2*h}
+function lab(e){return e<3?'tight':e<8?'slim':e<15?'regular':'loose'}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function line(p,d){var e=document.createElementNS(NS,'path');e.setAttribute('d',d);p.appendChild(e)}
+function set(id,d){$(id).setAttribute('d',d)}
+
+function draw(){
+ var a=CX-cur.bw/2,b=CX+cur.bw/2,sa=CX-cur.sw/2,sb=CX+cur.sw/2,hem=cur.hem,top=108+cur.lo*8;
+ var bu=cur.t*5+clamp((cur.bw-86)*.1,0,5),mid=(top+hem)/2+22;
+ set('torso','M'+sa+','+top+' L'+(CX-20)+',108 Q'+CX+',130 '+(CX+20)+',108 L'+sb+','+top+' Q'+(sb+bu*2)+','+mid+' '+sb+','+hem+' L'+sa+','+hem+' Q'+(sa-bu*2)+','+mid+' '+sa+','+top+'Z');
+ set('hemb','M'+sa+','+(hem-9)+' L'+sb+','+(hem-9)+' L'+sb+','+hem+' L'+sa+','+hem+'Z');
+ var aw=clamp((cur.bw-86)*.25,-4,9);
+ set('slR','M'+(sb-4)+','+(top+2)+' L'+(sb+14+aw*.4)+','+(top+4)+' L'+(sb+34+aw)+',246 L'+(sb+8)+',250Z');
+ set('slL','M'+(sa+4)+','+(top+2)+' L'+(sa-14-aw*.4)+','+(top+4)+' L'+(sa-34-aw)+',246 L'+(sa-8)+',250Z');
+ set('cR','M'+(sb+9)+',241 L'+(sb+33+aw)+',237');set('cL','M'+(sa-9)+',241 L'+(sa-33-aw)+',237');
+ $('hr').setAttribute('cx',sb+24+aw*.8);$('hl').setAttribute('cx',sa-24-aw*.8);
+ $('hr').setAttribute('r',9+aw*.15);$('hl').setAttribute('r',9+aw*.15);
+ $('head').setAttribute('rx',25+clamp((cur.bw-86)*.08,-1.5,2.5));
+ $('lg').setAttribute('stroke-width',34+clamp((cur.bw-86)*.35,-5,6));
+ set('ghost','M'+a+','+(top+8)+' L'+b+','+(top+8)+' L'+(b-6)+','+(hem-12)+' L'+(a+6)+','+(hem-12));
+ var T=$('tension'),F=$('folds');T.innerHTML='';F.innerHTML='';
+ if(cur.t>.02){T.setAttribute('opacity',cur.t);[133,148,163].forEach(function(y){
+  line(T,'M141,'+y+' L'+(Math.max(sa+8,114))+','+(y-6));line(T,'M141,'+y+' L'+(Math.max(sa+8,114))+','+(y+6));
+  line(T,'M159,'+y+' L'+(Math.min(sb-8,186))+','+(y-6));line(T,'M159,'+y+' L'+(Math.min(sb-8,186))+','+(y+6))})}
+ if(cur.lo>.02){F.setAttribute('opacity',cur.lo*.8);
+  line(F,'M'+(sa+6)+','+(hem-30)+' Q'+(sa+24)+','+(hem-62)+' '+(sa+10)+','+(hem-96));
+  line(F,'M'+(sb-6)+','+(hem-34)+' Q'+(sb-26)+','+(hem-66)+' '+(sb-10)+','+(hem-100));
+  line(F,'M'+(CX-26)+','+(hem-16)+' Q'+(CX-10)+','+(hem-44)+' '+(CX-28)+','+(hem-68))}
+ var sc=cur.sc,hy=350-135*sc;$('hL').setAttribute('transform','translate('+(CX+(sa-52-CX)*sc)+' '+hy+')');
+ $('hR').setAttribute('transform','translate('+(CX+(sb+52-CX)*sc)+' '+hy+')');var rt=350-318*sc;$('char').setAttribute('transform','translate(150 350) scale('+sc+') translate(-150 -350)');set('rl','M26,350 L26,'+rt+' M20,'+rt+' L32,'+rt+' M20,350 L32,350');$('rt').setAttribute('y',rt+4);
+}
+function loop(){var m=false;for(var k in cur){var d=tgt[k]-cur[k];if(Math.abs(d)>.03){cur[k]+=d*.16;m=true}else cur[k]=tgt[k]}draw();if(m)requestAnimationFrame(loop)}
+
+function face(e,r){
+ var dev=e-ease,m=e<3?'t':Math.abs(dev)<=4?'h':'l';
+ set('mouth',m==='t'?'M142,77 L146,73 L150,77 L154,73 L158,77':m==='h'?'M141,72 Q150,84 159,72':'M144,77 Q150,73 156,77');
+ set('bL',m==='t'?'M135,54 L146,50':'M135,53 L146,53');set('bR',m==='t'?'M154,50 L165,54':'M154,53 L165,53');
+ $('sweat').setAttribute('opacity',m==='t'?1:0);
+ $('blL').setAttribute('opacity',m==='h'?.8:0);$('blR').setAttribute('opacity',m==='h'?.8:0);
+ $('spark').setAttribute('opacity',m==='h'?1:0);
+ $('bt').textContent=e<3?'Ouch, tight!':r<.9?'Runs a bit short':r>1.1?'Runs a bit long':m==='l'?(dev>0?'A bit roomy':'A bit snug'):ease<8?'Nice and snug!':ease>15?'Relaxed fit!':'Perfect fit!';
+}
+
+function update(auto){
+ var inch=+$('h').value,h=inch*2.54,w=+$('w').value,chest=est(h,w),sc=h/172*.92;
+ var hl=Math.floor(inch/12)+"'"+(inch%12)+'"';$('hv').textContent=hl+' ('+Math.round(h)+' cm)';$('rt').textContent=hl;$('wv').textContent=w+' kg';
+ var need=chest+ease,ideal0=.405*h,dM=Math.abs(S.M.f*2-need)+.6*Math.abs(S.M.l-ideal0),dL=Math.abs(S.L.f*2-need)+.6*Math.abs(S.L.l-ideal0);
+ best=dM<=dL?'M':'L';
+ if(auto)sel=best;
+ var c=S[sel].f*2,e=c-chest,ideal=.405*h,r=S[sel].l/ideal;
+ var bodyW=chest*K/sc,shW=c*K/sc,disp=Math.max(shW,bodyW+3/sc);
+ tgt.sc=sc;tgt.bw=bodyW;tgt.sw=disp;tgt.hem=108+clamp(r,.7,1.3)*150;tgt.t=clamp((6-e)/8,0,1);tgt.lo=clamp((e-14)/10,0,1);
+ $('tM').setAttribute('aria-pressed',sel==='M');$('tL').setAttribute('aria-pressed',sel==='L');
+ $('tM').innerHTML='Medium'+(best==='M'?'<small>★ best</small>':'');
+ $('tL').innerHTML='Large'+(best==='L'?'<small>★ best</small>':'');
+ $('rec').textContent=best;
+ var ln=r<.94?'The length runs a bit short.':r>1.06?'The length runs a bit long.':'The length is right.';
+ $('msg').textContent='Size '+best+' is your best match. '+(sel==='M'?'Medium':'Large')+(e<3?' will feel tight. ':Math.abs(e-ease)<=4?' fits just the way you asked. ':' gives a '+lab(e)+' fit. ')+ln;
+ $('chips').innerHTML='<span>Your chest ≈ '+Math.round(chest)+' cm</span><span>Shirt '+sel+' = '+c+' cm</span><span>Room '+(e>=0?'+':'')+Math.round(e)+' cm</span>';
+ $('dot').style.left=clamp((e+4)/28*100,0,100)+'%';
+ face(e,r);requestAnimationFrame(loop);
+}
+$('h').oninput=function(){update(true)};$('w').oninput=function(){update(true)};
+$('tM').onclick=function(){sel='M';update(false)};$('tL').onclick=function(){sel='L';update(false)};
+Array.prototype.forEach.call($('fits').children,function(b){b.onclick=function(){
+ Array.prototype.forEach.call($('fits').children,function(x){x.setAttribute('aria-pressed','false')});
+ b.setAttribute('aria-pressed','true');ease=+b.dataset.e;update(true)}});
+
+var drag=false,d0=0,b0=0,svg=$('fig');
+function dragTo(ev){var r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*300;
+ var h=+$('h').value*2.54;if(ev.type==='pointerdown'){d0=Math.abs(x-CX);b0=est(h,+$('w').value)*K;return}var bw=clamp(b0+2*(Math.abs(x-CX)-d0),70,114),chest=bw/K;
+ $('w').value=clamp(Math.round((chest-26-.2*h)/.5),45,120);update(false)}
+svg.addEventListener('pointerdown',function(ev){if(!ev.target.closest||!ev.target.closest('#hL,#hR'))return;drag=true;try{svg.setPointerCapture(ev.pointerId)}catch(e){}dragTo(ev)});
+svg.addEventListener('touchstart',function(ev){if(ev.target.closest&&ev.target.closest('#hL,#hR'))ev.preventDefault()},{passive:false});
+svg.addEventListener('touchmove',function(ev){if(drag)ev.preventDefault()},{passive:false});
+svg.addEventListener('pointermove',function(ev){if(drag)dragTo(ev)});
+svg.addEventListener('pointerup',function(){if(drag){drag=false;update(true)}});
+svg.addEventListener('pointercancel',function(){drag=false});
+
+var ids={mf:['M','f'],ml:['M','l'],lf:['L','f'],ll:['L','l']};
+Object.keys(ids).forEach(function(id){var p=ids[id],el=$(id);el.value=S[p[0]][p[1]];
+ el.oninput=function(){var v=parseFloat(el.value);if(v>0){S[p[0]][p[1]]=v;try{localStorage.setItem('finer_sizes_v2',JSON.stringify(S))}catch(e){}update(true)}}});
+cur.bw=est(172,72)*K;cur.sw=Math.max(S.M.f*2*K,cur.bw+3);
+update(true);
+</script>
+</body>
+</html>
